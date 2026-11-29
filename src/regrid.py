@@ -37,3 +37,28 @@ def overlap(tgt_edges, src_edges):
     lo = np.maximum(tgt_edges[:-1, None], src_edges[None, :-1])
     hi = np.minimum(tgt_edges[1:, None], src_edges[None, 1:])
     return np.clip(hi - lo, 0.0, None)
+
+
+def block_mean(da, grid):
+    src_lat = da["lat"].values
+    src_lon = da["lon"].values
+    Wlat = overlap(grid.lat_edges, edges_from_centres(src_lat))
+    Wlon = overlap(grid.lon_edges, edges_from_centres(src_lon))
+
+    X = da.transpose(..., "lat", "lon").values
+    valid = np.isfinite(X).astype("float")
+    Xz = np.where(valid > 0, X, 0.0)
+
+    # Promedio ponderado por solapamiento, ignorando NaN.
+    # El cociente cancela los pesos normalizantes, así que no hace falta normalizar W.
+    num = np.einsum("il,...lm,jm->...ij", Wlat, Xz, Wlon)
+    den = np.einsum("il,...lm,jm->...ij", Wlat, valid, Wlon)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        out = num / den
+    out = np.where(den > 0, out, np.nan)
+
+    dims = [d for d in da.dims if d not in ("lat", "lon")] + ["lat", "lon"]
+    coords = {d: da[d] for d in da.dims if d not in ("lat", "lon")}
+    coords["lat"] = grid.lat
+    coords["lon"] = grid.lon
+    return xr.DataArray(out, dims=dims, coords=coords, name=da.name, attrs=da.attrs)
