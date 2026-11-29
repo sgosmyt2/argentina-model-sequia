@@ -62,3 +62,17 @@ def block_mean(da, grid):
     coords["lat"] = grid.lat
     coords["lon"] = grid.lon
     return xr.DataArray(out, dims=dims, coords=coords, name=da.name, attrs=da.attrs)
+
+
+def regrid(da, grid, method):
+    """
+    da: dataarray con dims que incluyen lat y lon
+    grid: gridspec de make_target
+    method: block_mean, linear, nearest
+    """
+    da = da.sortby("lat").sortby("lon")
+    if method == "block_mean":
+        return block_mean(da, grid)
+    if method in ("linear", "nearest"):
+        return da.interp(lat=grid.lat, lon=grid.lon, method=method)
+    raise ValueError(f"metodo desconocido: {method}")
