@@ -51,8 +51,8 @@ def block_mean(da, grid):
 
     # Promedio ponderado por solapamiento, ignorando NaN.
     # El cociente cancela los pesos normalizantes, así que no hace falta normalizar W.
-    num = np.einsum("il,...lm,jm->...ij", Wlat, Xz, Wlon)
-    den = np.einsum("il,...lm,jm->...ij", Wlat, valid, Wlon)
+    num = Wlat @ Xz @ Wlon.T
+    den = Wlat @ valid @ Wlon.T
     with np.errstate(invalid="ignore", divide="ignore"):
         out = num / den
     out = np.where(den > 0, out, np.nan)
