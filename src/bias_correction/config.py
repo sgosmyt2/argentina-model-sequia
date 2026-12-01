@@ -75,3 +75,22 @@ KRIGING_CONFIG = {
 # k fold repeats pero depende de que preciso la queremos
 RUN_LOO_VALIDATION = True
 VALIDATION_OUTPUT_CSV = BIAS_RESULTS_DIR / "loo_validation_summary.csv"
+
+# Resolución del grid objetivo, 0.25 o 0.1
+TARGET_RES = 0.1
+
+# Dominio común: intersección de CHIRPS (sur), IMERG y ERA5 (norte y oeste)
+DOMAIN = {
+    "lat_min": -50.0,
+    "lat_max": -21.0,
+    "lon_min": -74.0,
+    "lon_max": -53.0,
+}
+
+# Periodo de análisis y entranamiento
+ANALYSIS_START = "2000-01-01"
+ANALYSIS_END = "2024-12-31"
+
+# Periodo de climatologia para anomalías
+CLIMATOLOGY_START = "1990-01-01"
+CLIMATOLOGY_END = "2020-12-31"
