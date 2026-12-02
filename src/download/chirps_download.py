@@ -1,12 +1,12 @@
 from pathlib import Path
-import requests
 
 import geopandas as gpd
 import matplotlib.pyplot as plt
 import regionmask
+import requests
 import xarray as xr
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 RAW_DIR = BASE_DIR / "data" / "raw" / "chirps"
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
 RAW_DIR.mkdir(parents=True, exist_ok=True)

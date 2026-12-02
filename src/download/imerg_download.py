@@ -1,12 +1,13 @@
-import earthaccess
-import xarray as xr
-from pathlib import Path
+import glob
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import glob
+from pathlib import Path
+
+import earthaccess
 import geopandas as gpd
-import regionmask
 import matplotlib.pyplot as plt
+import regionmask
+import xarray as xr
 
 # Límites geográficos del conosur
 NORTH = -10
@@ -94,7 +95,7 @@ def process_granule(granule):
         tmp_file.unlink()
         tmp_dir.rmdir()
         return f"{out_file.name}"
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
 
         if tmp_dir.exists():
             for f in tmp_dir.iterdir():
@@ -118,7 +119,7 @@ for f in files:
         if "time" not in ds.coords:
             print(f"Missing time coord: {f}")
         ds.close()
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         print(f"Error {f}: {e}")
 
 print("Starting merge on imerg files...")

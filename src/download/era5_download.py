@@ -3,18 +3,19 @@
 # Tambien que tipo de datos por ejemplo cada hora o diario, solo elegí mensual
 
 # Imports
-import cdsapi
-from pathlib import Path
 import os
-import zipfile
-import xarray as xr
 import shutil
-import matplotlib.pyplot as plt
+import zipfile
+from pathlib import Path
+
+import cdsapi
 import geopandas as gpd
+import matplotlib.pyplot as plt
 import regionmask
+import xarray as xr
 
 # Constants
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 RAW_DIR = BASE_DIR / "data" / "raw" / "era5"
 PROCESSED_DIR = BASE_DIR / "data" / "processed"
 

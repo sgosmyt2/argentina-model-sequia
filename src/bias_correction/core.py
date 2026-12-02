@@ -12,13 +12,14 @@
 # 9. run_pipeline             - ejecuta los pasos 1–8 para un único producto
 
 # Imports
-import config
 import warnings
 
 import numpy as np
 import pandas as pd
 import xarray as xr
 from pykrige.ok import OrdinaryKriging
+
+import config
 
 # El minimo estaciones necesario intentar el variogram
 # Bajo de este, pykrige puede ser mal
@@ -177,7 +178,7 @@ def krige_monthly_field(
     Volver month: 2D array (lat, lon)
     """
     fields: dict[int, np.ndarray] = {}
-    lon_grid, lat_grid = np.meshgrid(target_lon, target_lat)
+    _, lat_grid = np.meshgrid(target_lon, target_lat)
 
     for month in range(1, 13):
         month_df = factors_df[factors_df["month"] == month]

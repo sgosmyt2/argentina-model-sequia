@@ -1,12 +1,10 @@
-import sys
-
-sys.path.insert(0, "src/bias_correction")
 import os
 
-import config  # type: ignore
-import core  # type: ignore
 import pandas as pd
 import xarray as xr
+
+from bias_correction import core
+from src import config
 
 PERIOD = ("2000-01-01", "2024-12-31")
 
