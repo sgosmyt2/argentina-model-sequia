@@ -3,7 +3,7 @@ from pathlib import Path
 import dask
 from dask.diagnostics import ProgressBar
 
-from download.ndvi_algoritmo import calculate_sepa_persistence, load_ndvi_stack
+from src.download.ndvi_algoritmo import calculate_sepa_persistence, load_ndvi_stack
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 INPUT_DIR = PROJECT_ROOT / "data" / "raw" / "ndvi"

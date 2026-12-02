@@ -19,7 +19,7 @@ import pandas as pd
 import xarray as xr
 from pykrige.ok import OrdinaryKriging
 
-import config
+from src import config
 
 # El minimo estaciones necesario intentar el variogram
 # Bajo de este, pykrige puede ser mal

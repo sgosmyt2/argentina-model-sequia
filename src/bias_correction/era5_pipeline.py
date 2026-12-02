@@ -8,7 +8,7 @@ Usar:
     python era5_pipeline.py
 """
 
-from core import run_pipeline
+from src.bias_correction.core import run_pipeline
 
 if __name__ == "__main__":
     run_pipeline("era5")

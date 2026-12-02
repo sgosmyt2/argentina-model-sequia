@@ -1,7 +1,7 @@
 # Usar este solo verificar que el dataset de imerg esta bien, debería dar una mapa buena y informacion bien
 
-import xarray as xr
 import matplotlib.pyplot as plt
+import xarray as xr
 
 ds = xr.open_dataset("data/processed/imerg_argentina.nc")
 print(ds)

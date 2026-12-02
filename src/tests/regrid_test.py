@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from gridding.regrid import make_target, regrid
 from src import config
+from src.gridding.regrid import make_target, regrid
 
 g = make_target(
     lat_min=config.DOMAIN["lat_min"],

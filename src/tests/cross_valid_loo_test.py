@@ -3,8 +3,8 @@ import os
 import pandas as pd
 import xarray as xr
 
-from bias_correction import core
 from src import config
+from src.bias_correction import core
 
 PERIOD = ("2000-01-01", "2024-12-31")
 
