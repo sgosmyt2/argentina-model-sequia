@@ -1,11 +1,11 @@
 import sys
 
 sys.path.insert(0, "src/bias_correction")
-import config
+import config  # type: ignore
 import numpy as np
 import pandas as pd
 import xarray as xr
-from regrid import make_target, regrid
+from regrid import make_target, regrid  # type: ignore
 
 g = make_target(
     lat_min=config.DOMAIN["lat_min"],

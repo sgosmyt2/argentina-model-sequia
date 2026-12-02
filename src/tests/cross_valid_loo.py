@@ -3,8 +3,8 @@ import sys
 sys.path.insert(0, "src/bias_correction")
 import os
 
-import config
-import core
+import config  # type: ignore
+import core  # type: ignore
 import pandas as pd
 import xarray as xr
 
