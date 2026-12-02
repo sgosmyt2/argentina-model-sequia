@@ -8,7 +8,7 @@ import core
 import pandas as pd
 import xarray as xr
 
-PERIOD = {"2000-01-01", "2024-12-31"}
+PERIOD = ("2000-01-01", "2024-12-31")
 
 station_df = core.load_stations(config.STATION_CSV)
 core.validate_stations(station_df)
