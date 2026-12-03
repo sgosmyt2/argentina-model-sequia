@@ -39,10 +39,11 @@ def build_mask():
     path = (
         config.PROCESSED_DIR / f"mask_{str(config.TARGET_RES).replace('.', 'p')}deg.nc"
     )
+    da.to_netcdf(path)
     print(
-        f"cells inside Argentina: {int(inside.sum())} of {inside.size} ({inside.mean():.1%})"
+        f"celdas dentro Argentina: {int(inside.sum())} de {inside.size} ({inside.mean():.1%})"
     )
-    print(f"saved {path}")
+    print(f"Guardar {path}")
     return da
 
 
