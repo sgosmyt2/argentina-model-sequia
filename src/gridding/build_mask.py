@@ -27,7 +27,7 @@ def build_mask():
     geom = arg.geometry.iloc[0]
 
     regions = regionmask.Regions([geom])
-    mask = regions.mask(grid.lon, grid.lat, lon_name="lon", lat_name="lat")
+    mask = regions.mask(grid.lon, grid.lat)
     inside = ~np.isnan(mask.values)
 
     da = xr.DataArray(
