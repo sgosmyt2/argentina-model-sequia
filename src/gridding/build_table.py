@@ -28,6 +28,7 @@ def build_table():
     df = ds.to_dataframe().dropna(how="all", subset=list(ds.data_vars)).reset_index()
     df = df.rename(columns={"time": "date"})
     df["date"] = pd.to_datetime(df["date"])
+    df["chirps_ok"] = df["precip_chirps"].notna()
 
     # Cuando implemento ndvi usamos estes
     df["ndvi_persistence"] = np.nan
@@ -40,6 +41,7 @@ def build_table():
             "lon",
             "precip_imerg",
             "precip_chirps",
+            "chirps_ok",
             "t2m",
             "ndvi_persistence",
             "sepa_label",
