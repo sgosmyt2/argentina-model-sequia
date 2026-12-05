@@ -39,10 +39,15 @@ def main():
     frac_t2m = df["t2m"].between(0, 35).mean()
     print(f"   t2m entre 0 y 35 C: {frac_t2m:.1%} of rows")
 
-    # 4. NaN en columnas climáticas
-    nan_counts = df[CLIMATE].isna().sum()
-    print(f"4. NaN de columnos climaticos:\n{nan_counts.to_string()}")
+    # 4. NaN: imerg y t2m deben estar completos, chirps se reporta como bandera
+    nan_counts = df[["precip_imerg", "t2m"]].isna().sum()
+    print(f"4. NaN en precip_imerg y t2m:\n{nan_counts.to_string()}")
     print(f"   -> {'OK' if nan_counts.sum() == 0 else 'SUSPENSO'}")
+    chirps_missing = (~df["chirps_ok"]).sum()
+    print(
+        f"   precip_chirps faltando (marcado, chirps_ok=suspenso): {chirps_missing:,} filas "
+        f"({chirps_missing / len(df):.2%})"
+    )
 
     # 5. Medias mensuales de precipitación por mes calendario
     monthly = (
